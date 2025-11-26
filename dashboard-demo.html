@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - 28-Day Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #FF6B35;
+            --secondary-color: #004E89;
+            --dark-color: #1A1A2E;
+            --light-color: #F7F7F7;
+            --text-color: #333;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .btn-secondary {
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark-color);
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .welcome-section h1 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            background-color: #e0e0e0;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            color: #666;
+        }
+
+        /* Videos Grid */
+        .videos-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-day {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .video-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .video-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .video-status.available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .video-status.locked {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #e55a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .video-card.locked {
+            opacity: 0.6;
+        }
+
+        .video-card.locked .video-thumbnail {
+            background: #999;
+        }
+
+        .video-card.locked .btn-primary {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .video-card.locked .btn-primary:hover {
+            background-color: #ccc;
+            transform: none;
+            box-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="nav-brand">28-Day Challenge</div>
+            <div class="nav-links">
+                <span>Sarah Johnson</span>
+                <button class="btn-secondary">Log Out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-content">
+        <div class="container">
+            <div class="welcome-section">
+                <h1>Welcome, Sarah!</h1>
+                <p>Day 7 of 28</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+                <div class="stats">
+                    <span>7 videos unlocked</span>
+                    <span>Challenge ends: December 24, 2025</span>
+                </div>
+            </div>
+
+            <div class="videos-section">
+                <h2>Your Workout Videos</h2>
+                <div class="videos-grid">
+                    <!-- Available Videos -->
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 1</div>
+                            <h3 class="video-title">Welcome & Foundation</h3>
+                            <p class="video-description">Start your journey with foundational movements and proper form guidance.</p>
+                            <span class="video-status available">Available</span>
+                            <button class="btn-primary">Watch Now</button>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 2</div>
+                            <h3 class="video-title">Lower Body Strength</h3>
+                            <p class="video-description">Build powerful legs with squats, lunges, and targeted exercises.</p>
+                            <span class="video-status available">Available</span>
+                            <button class="btn-primary">Watch Now</button>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 3</div>
+                            <h3 class="video-title">Core & Stability</h3>
+                            <p class="video-description">Strengthen your core with planks, rotations, and balance work.</p>
+                            <span class="video-status available">Available</span>
+                            <button class="btn-primary">Watch Now</button>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 4</div>
+                            <h3 class="video-title">Upper Body Power</h3>
+                            <p class="video-description">Build strength in arms, shoulders, and back with focused exercises.</p>
+                            <span class="video-status available">Available</span>
+                            <button class="btn-primary">Watch Now</button>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 5</div>
+                            <h3 class="video-title">Cardio Blast</h3>
+                            <p class="video-description">Get your heart pumping with high-intensity interval training.</p>
+                            <span class="video-status available">Available</span>
+                            <button class="btn-primary">Watch Now</button>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 6</div>
+                            <h3 class="video-title">Full Body Circuit</h3>
+                            <p class="video-description">Combine all elements in a comprehensive full-body workout.</p>
+                            <span class="video-status available">Available</span>
+                            <button class="btn-primary">Watch Now</button>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">▶️</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 7</div>
+                            <h3 class="video-title">Active Recovery</h3>
+                            <p class="video-description">Gentle stretching and mobility work to aid recovery.</p>
+                            <span class="video-status available">Available</span>
+                            <button class="btn-primary">Watch Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Locked Videos -->
+                    <div class="video-card locked">
+                        <div class="video-thumbnail">🔒</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 8</div>
+                            <h3 class="video-title">Progression Training</h3>
+                            <p class="video-description">Take your workouts to the next level with progressive overload.</p>
+                            <span class="video-status locked">Unlocks Tomorrow</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card locked">
+                        <div class="video-thumbnail">🔒</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 9</div>
+                            <h3 class="video-title">Explosive Movement</h3>
+                            <p class="video-description">Develop power and speed with plyometric exercises.</p>
+                            <span class="video-status locked">Unlocks in 2 days</span>
+                        </div>
+                    </div>
+
+                    <div class="video-card locked">
+                        <div class="video-thumbnail">🔒</div>
+                        <div class="video-info">
+                            <div class="video-day">Day 10</div>
+                            <h3 class="video-title">Endurance Challenge</h3>
+                            <p class="video-description">Build stamina with longer duration exercises and circuits.</p>
+                            <span class="video-status locked">Unlocks in 3 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
